@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Query Selector</title>
+  </head>
+  <body>
+    <div class="myclass">
+      <p1 class="first"
+        >Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa,
+        dignissimos facilis?</p1
+      >
+      <p2 class="second"
+        >Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur,
+        corporis at.</p2
+      >
+      <input type="password" name="" id="" />
+    </div>
+    <div id="theSecond">
+      <ul class="myList">
+        <li class="listItems">one</li>
+        <li class="listItems">two</li>
+        <li class="listItems">three</li>
+        <li class="listItems"></li>
+      </ul>
+    </div>
+  </body>
+</html>
+
+<!-- /* suppose i want to change color of one in my list so
+window.document.body.style.backgroundColor = "black" "black"
+window.document.body.style.color = "white" "white"
+window.document.body.querySelector(#mylist) Uncaught SyntaxError: private names
+aren't valid in this context debugger eval code:1:43
+window.document.body.querySelector(.thesecond) Uncaught SyntaxError: expected
+expression, got '.' debugger eval code:1:36
+window.document.body.querySelector('#thesecond') null
+window.document.body.querySelector('.myList')
+<ul class="myList">
+  let list = window.document.body.querySelector('.myList') undefined //since we
+  know querysector always give the first one so we can access the one directly
+  from here undefined list.querySelector('li').style.color ="Red" "Red" // if i
+  have to select the second one then i have to use querySelectorAll("li")[1] the
+  query and the index undefined
+  list.querySelectorAll('li')[1].style.backgroundColor = 'green' "green" let two
+  =list.querySelectorAll('li')[1] undefined two.innerText "two"
+  two.style.padding = "12px" "12px" two.style.borderRadius = "12px" "12px" */
+</ul> -->
+
+<!-- WHAT if i want that all elements are changed to green simultaneously
+so we will use query selector all that give us node list which supportthe for each loop so we can do it easily 
+lets do it 
+window.document.body.style.backgroundColor = "black"
+"black"
+window.document.body.style.color = "white"
+"white"
+document.querySelectorAll('li')
+NodeList(3) [ li, li, li ]
+
+mylist = document.querySelectorAll('li')
+NodeList(3) [ li, li, li ]
+
+mylist
+NodeList(3) [ li, li, li ]
+​
+0: <li>
+​
+1: <li>
+​
+2: <li>
+​
+length: 3
+​
+<prototype>: NodeListPrototype { item: item(), keys: keys(), values: values(), … }
+​
+​
+constructor: function NodeList()
+​
+​
+entries: function entries()
+​
+​
+forEach: function forEach()
+​
+​
+item: function item()
+​
+​
+keys: function keys()
+​
+​
+length: 
+​
+​
+values: function values()
+​
+​
+Symbol(Symbol.iterator): function values()
+​
+​
+Symbol(Symbol.toStringTag): "NodeList"
+​
+​
+<get length()>: function length()
+​
+​
+<prototype>: Object { … }
+
+mylist.forEach((l)=>(l.style.color = "green"))
+undefined
+
+​ -->
+
+<!-- how to convert html collection to array to perform actions 
+
+window.document.body.style.backgroundColor = "black"
+"black"
+window.document.body.style.color = "white"
+"white"
+listItems = document.getElementsByClassName('listItems')
+HTMLCollection { 0: li.listItems, 1: li.listItems, 2: li.listItems, 3: li.listItems, length: 4 }
+
+Array.from(listItems)
+Array(4) [ li.listItems, li.listItems, li.listItems, li.listItems ]
+
+arr =Array.from(listItems)
+Array(4) [ li.listItems, li.listItems, li.listItems, li.listItems ]
+
+arr
+Array(4) [ li.listItems, li.listItems, li.listItems, li.listItems ]
+
+arr.forEach((li)=>(li.style.color='blue'))
+undefined
+
+​ -->
