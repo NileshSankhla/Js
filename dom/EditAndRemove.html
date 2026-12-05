@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit or Remove</title>
+  </head>
+  <body style="background-color: rgb(0, 0, 0); color: aliceblue"></body>
+  <script>
+    document.body.append((div = document.createElement("div"))); //before I thought everytime it cretes new div when used but not it actually remains same
+    p = document.createElement("p");
+    p.textContent = "Language List";
+    div.append(p);
+    div.setAttribute("class", "language");
+
+    const addLag = (LangName) => {
+      li = document.createElement("li");
+      li.innerText = LangName;
+      div.append(li);
+    };
+
+    addLag("Java");
+    addLag("Cpp");
+
+    const Addlang = (LangName) => {
+      li = document.createElement("li");
+      li.append(document.createTextNode(LangName));
+      document.querySelector(".language").append(li);
+    };
+
+    Addlang("Ruby");
+    Addlang("Python");
+
+    //editing
+
+    let Slang = document.querySelector("li:nth-child(2)");
+
+    // li:nth-child(2) matches an <li> that is the second element child of its parent. In your <div>, the <p> is first and Java is second.
+    // querySelectorAll("li")[0] gets the first <li> found in the document. The [0] is a JavaScript array-like index, which starts at zero.
+
+    Slang.textContent = "Js";
+
+    //method II in editing
+
+    newLang = document.createElement("li");
+    newLang.outerHTML = "<li>Clanguage</li>";
+    //newLang is still detached when you assign to newLang.outerHTML.
+    //Since it has no parent yet, that assignment doesn’t populate it. Then Tlang.replaceWith(newLang) inserts an empty <li> in place of Ruby.
+    Tlang = document.querySelectorAll("li")[2];
+    Tlang.replaceWith(newLang);
+    console.log(newLang);
+     
+
+    // for removing simply use .remove with node 
+  </script>
+</html>
+
+<!-- <li>Cpp <b>Language</b></li>
+textContent Cpp Language Replaces the contents with plain text innerHTML Cpp
+<b>Language</b> Replaces the contents and parses the value as HTML outerHTML
+<li>Cpp <b>Language</b></li>
+Replaces the element itself in its parent -->
