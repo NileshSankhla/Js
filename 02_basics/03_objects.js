@@ -46,3 +46,4 @@ JSuser.greeting = function () {
 };
 
 console.log(JSuser.greeting());
+
