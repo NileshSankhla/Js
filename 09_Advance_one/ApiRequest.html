@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handeling Api</title>
+  </head>
+  <body style="background-color: black; color: white">
+    <table>
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>State</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>0</code></td>
+          <td><code>UNSENT</code></td>
+          <td>Client has been created. <code>open()</code> not called yet.</td>
+        </tr>
+        <tr>
+          <td><code>1</code></td>
+          <td><code>OPENED</code></td>
+          <td><code>open()</code> has been called.</td>
+        </tr>
+        <tr>
+          <td><code>2</code></td>
+          <td><code>HEADERS_RECEIVED</code></td>
+          <td>
+            <code>send()</code> has been called, and headers and status are
+            available.
+          </td>
+        </tr>
+        <tr>
+          <td><code>3</code></td>
+          <td><code>LOADING</code></td>
+          <td>Downloading; <code>responseText</code> holds partial data.</td>
+        </tr>
+        <tr>
+          <td><code>4</code></td>
+          <td><code>DONE</code></td>
+          <td>The operation is complete.</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+
+  <!--
+    Question: Why does xhr.open("GET", request_url, false) show responseText,
+    while xhr.open("GET", request_url) may not?
+
+    Answer: The third argument controls whether the request is asynchronous.
+    false makes send() block until the response arrives; when omitted, it
+    defaults to true, so the response is not ready immediately after send().
+    Handle the response when readyState reaches DONE instead. Synchronous XHR
+    can freeze the page and should generally be avoided.
+  -->
+  <script>
+    const xhr = new XMLHttpRequest();
+    const request_url = "https://api.github.com/";
+
+    xhr.open("GET", request_url);
+    xhr.onreadystatechange = function () {
+      console.log(xhr.readyState);
+
+      if (xhr.readyState === XMLHttpRequest.DONE) {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          console.log(xhr.responseText);
+        } else {
+          console.error(`Request failed with status ${xhr.status}`);
+        }
+      }
+    };
+
+    xhr.send();
+  </script>
+</html>
