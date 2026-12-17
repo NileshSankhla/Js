@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clousers and Lexical Scoping</title>
+  </head>
+  <body bgcolor="black">
+    <input type="text" />
+    <button type="submit">SEE MAGIC</button>
+  </body>
+  <script>
+    function changecolor(color) {
+      console.log("Reached");
+      document.body.style.backgroundColor = `${color}`;
+      return function () {};
+    }
+    function getColor() {
+      color = document.querySelector("input").value;
+      console.log(color);
+      changecolor(color);
+    }
+    document.querySelector("button").onclick = getColor;
+  </script>
+</html>

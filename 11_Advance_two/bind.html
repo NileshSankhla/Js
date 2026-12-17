@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React</title>
+  </head>
+  <body>
+    <button type="button">click Here</button>
+  </body>
+  <script>
+    /*
+      CALL VS BIND
+
+      call() sets `this` and runs the function immediately. Arguments follow
+      the `this` value:
+
+        function introduce(greeting, punctuation) {
+          console.log(`${greeting}, I'm ${this.name}${punctuation}`);
+        }
+        const person = { name: "Nilesh" };
+        introduce.call(person, "Hello", "!");
+        // Output: Hello, I'm Nilesh!
+
+      bind() sets `this` and returns a new function; it does not run the
+      original function yet. It can also preset leading arguments:
+
+        const introduceNilesh = introduce.bind(person, "Hi");
+        introduceNilesh("!");
+        // Output: Hi, I'm Nilesh!
+
+      A bound function keeps its bound `this`, even if called with another
+      this value:
+
+        introduceNilesh.call({ name: "Someone else" }, "?");
+        // Output: Hi, I'm Nilesh?
+
+      In call.js, setUsername.call(this, username) runs immediately using the
+      new object created by `new createUser(...)`. bind() could also be used,
+      but the returned function must then be called:
+
+        const setUsernameForThisUser = setUsername.bind(this);
+        setUsernameForThisUser(username);
+
+      For a one-time call, call() is simpler.
+
+      A common bind() use is passing an object method as a callback. The
+      callback may otherwise run with a different `this`:
+
+        const user = {
+          name: "Nilesh",
+          sayName() {
+            console.log(this.name);
+          },
+        };
+        setTimeout(user.sayName.bind(user), 100);
+        // Output: Nilesh
+
+      In the React example below, bind(this) creates a click handler whose
+      `this` remains the React instance. The click happens later, after the
+      constructor has finished.
+    */
+    class React {
+      constructor() {
+        this.library = "react";
+        this.server = "https://localhost:3000";
+
+        // Without bind, the event handler's `this` would be the button.
+        document
+          .querySelector("button")
+          .addEventListener("click", this.handleClick.bind(this));
+      }
+      handleClick() {
+        console.log("Button Clicked");
+        console.log(this);
+      }
+    }
+    const app = new React();
+  </script>
+</html>
